@@ -7,6 +7,8 @@ The REST stamping services from Syncfy let you emit invoices [CFDI's](https://ww
 2. Cancel invoices previouly stamped throught Syncfy.
 3. Get the invoices stamped through the services
 
+> **Note:** the certificates and private keys in `CSD/` are SAT test certificates for the test RFCs EKU9003173C9 and XOJI740919U48. Never commit real ones.
+
 
 ## Tha main changes of the 4.0 version are:
 - The next data fields are now required from issuer and recipient:
@@ -110,7 +112,7 @@ You can stamp invoices sending the XML structure according the [SAT regulation](
 To stamp you must send the data of the XML converted to a base64 string:
 
 ```
-curl --location --request POST 'https://sync.paybook.com/v1/invoicing/mx/invoices' \
+curl --location --request POST 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "api_key": "{{api_key}}",
@@ -131,7 +133,7 @@ Note: This  XML structures need to encoded to base64 before sending on the reque
 ### Stamp from JSON
 You can generate the invoice with a JSON structure, and we will trasnform it to the aproppiate XML structures and stamp it, here is an example of how to stam a JSON invoice:
 
-```curl --location --request POST 'https://sync.paybook.com/v1/invoicing/mx/invoices' \
+```curl --location --request POST 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "id_user": "{{id_user}}",
@@ -220,7 +222,7 @@ Both methods will return the same response that containes the next:
 You can get previously stamped invoices using the next endpoint:
 
 ```
-curl --location --request GET 'https://sync.paybook.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}'
+curl --location --request GET 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}'
 ```
 You can query the invoices sending some of the next parameters on the request:
 ```
@@ -237,7 +239,7 @@ You can query the invoices sending some of the next parameters on the request:
 For example if you want to query all the invoices issued by certain taxpayer on date range
 
 ```
-curl --location --request GET 'https://sync.paybook.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}{{id_user}}&issuer=EKU9003173C9&dt_create_from=1644928742&dt_create_to=1645015142
+curl --location --request GET 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}{{id_user}}&issuer=EKU9003173C9&dt_create_from=1644928742&dt_create_to=1645015142
 ```
 
 Note: You can get up to 20 invoices for each GET request
@@ -248,7 +250,7 @@ Note: We store the stamped invoices for 24 months
 You can cancel previously stamped invoices on syncfy using the next request:
 
 ```
-curl --location --request PUT 'https://sync.paybook.int/v1/invoicing/mx/invoices/{{invoice_uuid}}/cancel' \
+curl --location --request PUT 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices/{{invoice_uuid}}/cancel' \
 --header 'Content-Type: application/json' \
 --data-raw '
 {
