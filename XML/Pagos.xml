@@ -3,8 +3,8 @@
 	xmlns:pago20="http://www.sat.gob.mx/Pagos20" Version="4.0" Fecha="2022-02-15T18:25:07" SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="P" Exportacion="01" LugarExpedicion="38000"
 	xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE SA DE CV" RegimenFiscal="601" />
-	<cfdi:Receptor Rfc="XOJI740919U48" Nombre="INGRID XODAR JIMENEZ" DomicilioFiscalReceptor="88965" RegimenFiscalReceptor="621" UsoCFDI="P01" />
+	<cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE" RegimenFiscal="601" />
+	<cfdi:Receptor Rfc="XOJI740919U48" Nombre="INGRID XODAR JIMENEZ" DomicilioFiscalReceptor="76028" RegimenFiscalReceptor="605" UsoCFDI="CP01" />
 	<cfdi:Conceptos>
 		<cfdi:Concepto ClaveProdServ="84111506" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago" ValorUnitario="0" Importe="0" ObjetoImp="01" />
 	</cfdi:Conceptos>

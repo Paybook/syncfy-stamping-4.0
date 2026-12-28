@@ -9,22 +9,20 @@
         "SubTotal": "5000.00",
         "Descuento": "300.00",
         "Moneda": "MXN",
-        "TipoCambio": "1",
         "Total": "4700.00",
         "TipoDeComprobante": "N",
         "Exportacion": "01",
-        "MetodoPago": "PPD",
-        "FormaPago": "99",
+        "MetodoPago": "PUE",
         "LugarExpedicion": "38000",
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+            "Nombre": "ESCUELA KEMPER URGATE",
             "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
+            "DomicilioFiscalReceptor": "76028",
             "RegimenFiscalReceptor": "605",
             "UsoCFDI": "CN01"
         },
@@ -57,13 +55,13 @@
                             "RfcPatronOrigen": "EKU9003173C9"
                         },
                         "Receptor": {
-                            "Curp": "BAAN110313HCMLNS09",
+                            "Curp": "XOJI740919MQTDMN02",
                             "NumSeguridadSocial": "000000",
                             "FechaInicioRelLaboral": "2015-01-01",
-                            "Antigüedad": "P364W",
+                            "Antigüedad": "P369W",
                             "TipoContrato": "01",
                             "TipoJornada": "01",
-                            "TipoRegimen": "03",
+                            "TipoRegimen": "02",
                             "NumEmpleado": "120",
                             "Departamento": "Desarrollo",
                             "Puesto": "Ingeniero de Software",

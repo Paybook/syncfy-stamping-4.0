@@ -14,15 +14,15 @@
         "Exportacion": "01",
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+            "Nombre": "ESCUELA KEMPER URGATE",
             "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "P01"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "CP01"
         },
         "Conceptos": [
             {
@@ -39,6 +39,7 @@
             "Any": [
                 {
                     "Pago20:Pagos": {
+                        "Version": "2.0",
                         "Pago": [
                             {
                                 "FechaPago": "2022-01-24T01:20:33",
@@ -53,7 +54,6 @@
                                         "Serie": "FAC",
                                         "Folio": "0000032",
                                         "MonedaDR": "MXN",
-                                        "MetodoDePagoDR": "PPD",
                                         "NumParcialidad": "1",
                                         "ImpSaldoAnt": "200.00",
                                         "ImpPagado": "200.00",

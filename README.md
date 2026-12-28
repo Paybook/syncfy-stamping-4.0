@@ -7,6 +7,10 @@ The REST stamping services from Syncfy let you emit invoices [CFDI's](https://ww
 2. Cancel invoices previouly stamped throught Syncfy.
 3. Get the invoices stamped through the services
 
+> **Note:** the certificates and private keys in `CSD/` are SAT test certificates for the test RFCs EKU9003173C9 and XOJI740919U48. Never commit real ones.
+>
+> There is no separate sandbox for stamping: use your production API key. The test certificates in `CSD/` are what make an invoice a test one. Sandbox API keys are rejected.
+
 
 ## Tha main changes of the 4.0 version are:
 - The next data fields are now required from issuer and recipient:
@@ -110,7 +114,7 @@ You can stamp invoices sending the XML structure according the [SAT regulation](
 To stamp you must send the data of the XML converted to a base64 string:
 
 ```
-curl --location --request POST 'https://sync.paybook.com/v1/invoicing/mx/invoices' \
+curl --location --request POST 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "api_key": "{{api_key}}",
@@ -120,18 +124,19 @@ curl --location --request POST 'https://sync.paybook.com/v1/invoicing/mx/invoice
 ```
 
 Examples of 4.0 Structures:
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
-- [Factura Egreso 4.0 XML](/XML/Egreso.xml) 
-- [Factura Ingreso Global 4.0 XML](/XML/Global.xml) 
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
+- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml)
+- [Factura Egreso 4.0 XML](/XML/Egreso.xml)
+- [Factura Ingreso Global 4.0 XML](/XML/Global.xml)
+- [Factura Pagos 4.0 XML](/XML/Pagos.xml)
+- [Factura Nomina 4.0 XML](/XML/Nomina.xml)
+
 Note: This  XML structures need to encoded to base64 before sending on the request
 
 
 ### Stamp from JSON
 You can generate the invoice with a JSON structure, and we will trasnform it to the aproppiate XML structures and stamp it, here is an example of how to stam a JSON invoice:
 
-```curl --location --request POST 'https://sync.paybook.com/v1/invoicing/mx/invoices' \
+```curl --location --request POST 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "id_user": "{{id_user}}",
@@ -141,28 +146,27 @@ You can generate the invoice with a JSON structure, and we will trasnform it to 
         "Serie": "A",
         "Folio": "1",
         "Fecha": "2022-02-13T14:12:11",
-        "FormaPago": "99",
+        "FormaPago": "03",
         "SubTotal": "1000.00",
         "Moneda": "MXN",
         "Total": "1000.00",
         "TipoDeComprobante": "I",
         "MetodoPago": "PUE",
-        "LugarExpedicion": "45428",
-        "NumCtaPago": "NO IDENTIFICADA",
+        "LugarExpedicion": "42501",
         "Descuento": "0.00",
         "TipoCambio": "1",
         "Exportacion": "01",
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
-            "RegimenFiscal": "603"
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "G03"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
@@ -183,12 +187,19 @@ You can generate the invoice with a JSON structure, and we will trasnform it to 
 ```
 
 Examples of 4.0 Structures:
-- [Factura Ingreso 4.0 JSON](/JSON/ingreso1.json)
+- [Factura Ingreso 4.0 JSON](/JSON/Ingreso1.json)
 - [Factura Egreso 4.0 JSON](/JSON/Egreso.json)
 - [Factura Ingreso Sin Impuestos 4.0 JSON](/JSON/IngresoSinImpuestos.json)
+- [Factura Impuestos Locales 4.0 JSON](/JSON/ImpuestosLocales.json)
+- [Factura Leyenda Fiscal 4.0 JSON](/JSON/LeyendaFiscal.json)
 - [Factura Traslado 4.0 JSON](/JSON/Traslado.json)
 - [Factura Pagos 4.0 JSON](/JSON/Pagos.json)
+- [Factura Pagos en USD 4.0 JSON](/JSON/Pagos2.json)
 - [Factura Nomina 4.0 JSON](/JSON/Nomina.json)
+
+`JSON/ComercioExterior.json` still uses version 1.1 of the foreign trade complement, which the SAT replaced with version 2.0. Use it only as a reference for the structure.
+
+> **Note:** replace `Fecha` before stamping: the SAT only accepts dates from the last 72 hours. In a payroll invoice also update the payment dates and `Antigüedad`, and in a global invoice `Meses` and `Año`. The postal code in `DomicilioFiscalReceptor` must be the one registered for the recipient.
 
 
 ### Stamping response
@@ -220,7 +231,7 @@ Both methods will return the same response that containes the next:
 You can get previously stamped invoices using the next endpoint:
 
 ```
-curl --location --request GET 'https://sync.paybook.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}'
+curl --location --request GET 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}'
 ```
 You can query the invoices sending some of the next parameters on the request:
 ```
@@ -237,7 +248,7 @@ You can query the invoices sending some of the next parameters on the request:
 For example if you want to query all the invoices issued by certain taxpayer on date range
 
 ```
-curl --location --request GET 'https://sync.paybook.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}{{id_user}}&issuer=EKU9003173C9&dt_create_from=1644928742&dt_create_to=1645015142
+curl --location --request GET 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices?api_key={{api_key}}&id_user={{id_user}}{{id_user}}&issuer=EKU9003173C9&dt_create_from=1644928742&dt_create_to=1645015142
 ```
 
 Note: You can get up to 20 invoices for each GET request
@@ -248,7 +259,7 @@ Note: We store the stamped invoices for 24 months
 You can cancel previously stamped invoices on syncfy using the next request:
 
 ```
-curl --location --request PUT 'https://sync.paybook.int/v1/invoicing/mx/invoices/{{invoice_uuid}}/cancel' \
+curl --location --request PUT 'https://opendata-api.syncfy.com/v1/invoicing/mx/invoices/{{invoice_uuid}}/cancel' \
 --header 'Content-Type: application/json' \
 --data-raw '
 {

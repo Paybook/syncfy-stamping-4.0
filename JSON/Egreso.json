@@ -6,10 +6,12 @@
         "Serie": "SY-321",
         "Folio": "542112",
         "Fecha": "2022-02-14T04:56:41",
+        "FormaPago": "03",
+        "MetodoPago": "PUE",
         "SubTotal": "10.00",
         "Descuento": "0.00",
         "Moneda": "MXN",
-        "Total": "11.00",
+        "Total": "11.60",
         "TipoDeComprobante": "E",
         "Exportacion": "01",
         "LugarExpedicion": "09300",
@@ -25,23 +27,21 @@
         ],
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+            "Nombre": "ESCUELA KEMPER URGATE",
             "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "P01"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
                 "ClaveProdServ": "84111506",
-                "NoIdentificacion": null,
                 "Cantidad": "1.0",
                 "ClaveUnidad": "ACT",
-                "Unidad": null,
                 "Descripcion": "NC por devolución",
                 "ValorUnitario": "10.00",
                 "Importe": "10.00",
@@ -50,8 +50,8 @@
                 "Impuestos": {
                     "Traslados": [
                         {
-                            "Base": "1",
-                            "Importe": "1",
+                            "Base": "10.00",
+                            "Importe": "1.60",
                             "Impuesto": "002",
                             "TasaOCuota": "0.160000",
                             "TipoFactor": "Tasa"
@@ -61,11 +61,11 @@
             }
         ],
         "Impuestos": {
-            "TotalImpuestosTrasladados": "1.00",
+            "TotalImpuestosTrasladados": "1.60",
             "Traslados": [
                 {
-                    "Base": "1.00",
-                    "Importe": "1.00",
+                    "Base": "10.00",
+                    "Importe": "1.60",
                     "Impuesto": "002",
                     "TasaOCuota": "0.160000",
                     "TipoFactor": "Tasa"

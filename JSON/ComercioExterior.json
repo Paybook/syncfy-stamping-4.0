@@ -6,12 +6,14 @@
         "Serie": "SY100",
         "Folio": "123456",
         "Fecha": "2022-04-07T14:36:50",
+        "FormaPago": "99",
+        "MetodoPago": "PPD",
         "CondicionesDePago": "CondicionesDePago",
         "SubTotal": "400.00",
         "Descuento": "0.00",
-        "Moneda": "AMD",
+        "Moneda": "MXN",
         "TipoCambio": "1",
-        "Total": "399.16",
+        "Total": "400.00",
         "TipoDeComprobante": "I",
         "Exportacion": "02",
         "LugarExpedicion": "45610",
@@ -23,9 +25,9 @@
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "P01"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
@@ -42,19 +44,10 @@
                 "Impuestos": {
                     "Traslados": [
                         {
-                            "Base": "1",
-                            "Importe": "0.16",
+                            "Base": "400.00",
+                            "Importe": "0.00",
                             "Impuesto": "002",
-                            "TasaOCuota": "0.160000",
-                            "TipoFactor": "Tasa"
-                        }
-                    ],
-                    "Retenciones": [
-                        {
-                            "Base": "1",
-                            "Importe": "1",
-                            "Impuesto": "002",
-                            "TasaOCuota": "0.040000",
+                            "TasaOCuota": "0.000000",
                             "TipoFactor": "Tasa"
                         }
                     ]
@@ -62,20 +55,13 @@
             }
         ],
         "Impuestos": {
-            "TotalImpuestosTrasladados": "0.16",
-            "TotalImpuestosRetenidos": "1.00",
-            "Retenciones": [
-                {
-                    "Importe": "1.00",
-                    "Impuesto": "002"
-                }
-            ],
+            "TotalImpuestosTrasladados": "0.00",
             "Traslados": [
                 {
-                    "Base": "1.00",
-                    "Importe": "0.16",
+                    "Base": "400.00",
+                    "Importe": "0.00",
                     "Impuesto": "002",
-                    "TasaOCuota": "0.160000",
+                    "TasaOCuota": "0.000000",
                     "TipoFactor": "Tasa"
                 }
             ]
