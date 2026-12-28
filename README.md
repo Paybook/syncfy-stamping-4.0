@@ -8,6 +8,8 @@ The REST stamping services from Syncfy let you emit invoices [CFDI's](https://ww
 3. Get the invoices stamped through the services
 
 > **Note:** the certificates and private keys in `CSD/` are SAT test certificates for the test RFCs EKU9003173C9 and XOJI740919U48. Never commit real ones.
+>
+> There is no separate sandbox for stamping: use your production API key. The test certificates in `CSD/` are what make an invoice a test one. Sandbox API keys are rejected.
 
 
 ## Tha main changes of the 4.0 version are:
