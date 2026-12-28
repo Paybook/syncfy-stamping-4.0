@@ -9,11 +9,10 @@
         "FormaPago": "99",
         "SubTotal": "1000.00",
         "Moneda": "MXN",
-        "Total": "890.00",
+        "Total": "893.00",
         "TipoDeComprobante": "I",
         "MetodoPago": "PPD",
         "LugarExpedicion": "45428",
-        "NumCtaPago": "7103 BBVA BANCOMER",
         "Exportacion": "01",
         "Emisor": {
             "Rfc": "EKU9003173C9",
@@ -23,9 +22,9 @@
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "G03"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
@@ -33,7 +32,7 @@
                 "ClaveUnidad": "E48",
                 "Cantidad": "1",
                 "Unidad": "E48",
-                "Descripcion": "Centros asistenciales  de urgencia. Paciente: Adrian Hernandez",
+                "Descripcion": "Centros asistenciales de urgencia",
                 "ValorUnitario": "1000.00",
                 "Importe": "1000.00",
                 "ObjetoImp": "02",
@@ -55,39 +54,35 @@
             "Retenciones": [
                 {
                     "Impuesto": "001",
-                    "TipoFactor": "Tasa",
-                    "TasaOCuota": "0.100000",
                     "Importe": "100.00"
                 }
             ]
         },
-        "Complemento": 
-            {
-                "Any": [
-                    {
-                        "implocal:ImpuestosLocales": {
-                            "@xmlns:implocal": "http://www.sat.gob.mx/implocal",
-                            "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-                            "@xsi:schemaLocation": "http://www.sat.gob.mx/implocal http://www.sat.gob.mx/sitio_internet/cfd/implocal/implocal.xsd",
-                            "@version": "1.0",
-                            "@TotaldeRetenciones": "20",
-                            "@TotaldeTraslados": "10",
-                            "implocal:RetencionesLocales": [
-                                {
-                                    "@ImpLocRetenido": "5 al millar",
-                                    "@TasadeRetencion": "0.02",
-                                    "@Importe": "20.00"
-                                },
-                                {
-                                    "@ImpLocRetenido": "2 al millar",
-                                    "@TasadeRetencion": "0.01",
-                                    "@Importe": "10.00"
-                                }
-                            ]
-                        }
+        "Complemento": {
+            "Any": [
+                {
+                    "implocal:ImpuestosLocales": {
+                        "@xmlns:implocal": "http://www.sat.gob.mx/implocal",
+                        "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+                        "@xsi:schemaLocation": "http://www.sat.gob.mx/implocal http://www.sat.gob.mx/sitio_internet/cfd/implocal/implocal.xsd",
+                        "@version": "1.0",
+                        "@TotaldeRetenciones": "7.00",
+                        "@TotaldeTraslados": "0.00",
+                        "implocal:RetencionesLocales": [
+                            {
+                                "@ImpLocRetenido": "5 al millar",
+                                "@TasadeRetencion": "0.50",
+                                "@Importe": "5.00"
+                            },
+                            {
+                                "@ImpLocRetenido": "2 al millar",
+                                "@TasadeRetencion": "0.20",
+                                "@Importe": "2.00"
+                            }
+                        ]
                     }
-                ]
-            }
-        
+                }
+            ]
+        }
     }
 }

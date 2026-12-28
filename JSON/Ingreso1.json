@@ -6,25 +6,27 @@
         "Serie": "SY-1001",
         "Folio": "123542",
         "Fecha": "2022-02-14T04:53:41",
+        "FormaPago": "03",
+        "MetodoPago": "PUE",
         "SubTotal": "10.00",
         "Descuento": "0.00",
         "Moneda": "USD",
         "TipoCambio": "20.00",
-        "Total": "10.00",
+        "Total": "11.20",
         "TipoDeComprobante": "I",
         "Exportacion": "01",
         "LugarExpedicion": "45610",
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
+            "Nombre": "ESCUELA KEMPER URGATE",
             "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "P01"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
@@ -41,8 +43,8 @@
                 "Impuestos": {
                     "Traslados": [
                         {
-                            "Base": "1",
-                            "Importe": "1",
+                            "Base": "10.00",
+                            "Importe": "1.60",
                             "Impuesto": "002",
                             "TasaOCuota": "0.160000",
                             "TipoFactor": "Tasa"
@@ -50,8 +52,8 @@
                     ],
                     "Retenciones": [
                         {
-                            "Base": "1",
-                            "Importe": "1",
+                            "Base": "10.00",
+                            "Importe": "0.40",
                             "Impuesto": "002",
                             "TasaOCuota": "0.040000",
                             "TipoFactor": "Tasa"
@@ -61,18 +63,18 @@
             }
         ],
         "Impuestos": {
-            "TotalImpuestosTrasladados": "1.00",
-            "TotalImpuestosRetenidos": "1.00",
+            "TotalImpuestosTrasladados": "1.60",
+            "TotalImpuestosRetenidos": "0.40",
             "Retenciones": [
                 {
-                    "Importe": "1.00",
+                    "Importe": "0.40",
                     "Impuesto": "002"
                 }
             ],
             "Traslados": [
                 {
-                    "Base": "1.00",
-                    "Importe": "1.00",
+                    "Base": "10.00",
+                    "Importe": "1.60",
                     "Impuesto": "002",
                     "TasaOCuota": "0.160000",
                     "TipoFactor": "Tasa"

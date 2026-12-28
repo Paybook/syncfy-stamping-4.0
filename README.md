@@ -124,11 +124,12 @@ curl --location --request POST 'https://opendata-api.syncfy.com/v1/invoicing/mx/
 ```
 
 Examples of 4.0 Structures:
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
-- [Factura Egreso 4.0 XML](/XML/Egreso.xml) 
-- [Factura Ingreso Global 4.0 XML](/XML/Global.xml) 
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
-- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml) 
+- [Factura Ingreso 4.0 XML](/XML/Ingreso.xml)
+- [Factura Egreso 4.0 XML](/XML/Egreso.xml)
+- [Factura Ingreso Global 4.0 XML](/XML/Global.xml)
+- [Factura Pagos 4.0 XML](/XML/Pagos.xml)
+- [Factura Nomina 4.0 XML](/XML/Nomina.xml)
+
 Note: This  XML structures need to encoded to base64 before sending on the request
 
 
@@ -145,28 +146,27 @@ You can generate the invoice with a JSON structure, and we will trasnform it to 
         "Serie": "A",
         "Folio": "1",
         "Fecha": "2022-02-13T14:12:11",
-        "FormaPago": "99",
+        "FormaPago": "03",
         "SubTotal": "1000.00",
         "Moneda": "MXN",
         "Total": "1000.00",
         "TipoDeComprobante": "I",
         "MetodoPago": "PUE",
-        "LugarExpedicion": "45428",
-        "NumCtaPago": "NO IDENTIFICADA",
+        "LugarExpedicion": "42501",
         "Descuento": "0.00",
         "TipoCambio": "1",
         "Exportacion": "01",
         "Emisor": {
             "Rfc": "EKU9003173C9",
-            "Nombre": "ESCUELA KEMPER URGATE SA DE CV",
-            "RegimenFiscal": "603"
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "RegimenFiscal": "601"
         },
         "Receptor": {
             "Rfc": "XOJI740919U48",
             "Nombre": "INGRID XODAR JIMENEZ",
-            "DomicilioFiscalReceptor": "88965",
-            "RegimenFiscalReceptor": "621",
-            "UsoCFDI": "G03"
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
+            "UsoCFDI": "S01"
         },
         "Conceptos": [
             {
@@ -187,12 +187,19 @@ You can generate the invoice with a JSON structure, and we will trasnform it to 
 ```
 
 Examples of 4.0 Structures:
-- [Factura Ingreso 4.0 JSON](/JSON/ingreso1.json)
+- [Factura Ingreso 4.0 JSON](/JSON/Ingreso1.json)
 - [Factura Egreso 4.0 JSON](/JSON/Egreso.json)
 - [Factura Ingreso Sin Impuestos 4.0 JSON](/JSON/IngresoSinImpuestos.json)
+- [Factura Impuestos Locales 4.0 JSON](/JSON/ImpuestosLocales.json)
+- [Factura Leyenda Fiscal 4.0 JSON](/JSON/LeyendaFiscal.json)
 - [Factura Traslado 4.0 JSON](/JSON/Traslado.json)
 - [Factura Pagos 4.0 JSON](/JSON/Pagos.json)
+- [Factura Pagos en USD 4.0 JSON](/JSON/Pagos2.json)
 - [Factura Nomina 4.0 JSON](/JSON/Nomina.json)
+
+`JSON/ComercioExterior.json` still uses version 1.1 of the foreign trade complement, which the SAT replaced with version 2.0. Use it only as a reference for the structure.
+
+> **Note:** replace `Fecha` before stamping: the SAT only accepts dates from the last 72 hours. In a payroll invoice also update the payment dates and `Antigüedad`, and in a global invoice `Meses` and `Año`. The postal code in `DomicilioFiscalReceptor` must be the one registered for the recipient.
 
 
 ### Stamping response

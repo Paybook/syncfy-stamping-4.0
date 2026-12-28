@@ -3,7 +3,7 @@
     "id_user": "{{id_user}}",
     "invoice_data": {
         "Folio": "CP2022102",
-        "Fecha": "",
+        "Fecha": "2022-02-15T01:45:59",
         "SubTotal": "0",
         "Moneda": "XXX",
         "Total": "0",
@@ -12,15 +12,15 @@
         "LugarExpedicion": "42060",
         "Version": "4.0",
         "Emisor": {
-            "Rfc": "{{Emisor.Rfc}}",
-            "Nombre": "{{Emisor.Nombre}}",
-            "RegimenFiscal": "{{Emisor.RegimenFiscal}}"
+            "Rfc": "EKU9003173C9",
+            "Nombre": "ESCUELA KEMPER URGATE",
+            "RegimenFiscal": "601"
         },
         "Receptor": {
-            "Rfc": "{{Receptor.Rfc}}",
-            "Nombre": "{{Receptor.Nombre}}",
-            "DomicilioFiscalReceptor": "{{Receptor.DomicilioFiscal}}",
-            "RegimenFiscalReceptor": "{{Receptor.RegimenFiscal}}",
+            "Rfc": "XOJI740919U48",
+            "Nombre": "INGRID XODAR JIMENEZ",
+            "DomicilioFiscalReceptor": "76028",
+            "RegimenFiscalReceptor": "605",
             "UsoCFDI": "CP01"
         },
         "Conceptos": [
@@ -72,20 +72,20 @@
                                 "ImpuestosP": {
                                     "TrasladosP": [
                                         {
-                                            "BaseP": "4.84",
+                                            "BaseP": "4.844961",
                                             "ImpuestoP": "002",
                                             "TipoFactorP": "Tasa",
                                             "TasaOCuotaP": "0.160000",
-                                            "ImporteP": "0.77"
+                                            "ImporteP": "0.775194"
                                         }
                                     ]
                                 }
                             }
                         ],
                         "Totales": {
-                            "MontoTotalPagos": "116.0",
-                            "TotalTrasladosBaseIVA16": "99.9",
-                            "TotalTrasladosImpuestoIVA16": "15.9"
+                            "MontoTotalPagos": "116.00",
+                            "TotalTrasladosBaseIVA16": "100.00",
+                            "TotalTrasladosImpuestoIVA16": "16.00"
                         }
                     }
                 }
